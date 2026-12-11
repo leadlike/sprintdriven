@@ -1,0 +1,47 @@
+{
+  "name": "test-driven",
+  "description": "TestDriven v0.1.0 - Maintains test cases and evidence, verifies in the partial-copy sandbox then the full-copy sandbox, keeps QA, UAT and post-deployment verification distinct. Sandbox only, never Production.",
+  "prompt": "file://./prompts/test-driven.md",
+  "tools": ["read", "write", "shell"],
+  "allowedTools": ["read"],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": ["delivery/tests/**", "delivery/evidence/**", "delivery/handoffs/**", "delivery/releases/*/post-deployment-checklist.md"],
+      "deniedPaths": [".git/**", ".kiro/**", "agents/**", "openspec/**", "force-app/**"]
+    },
+    "shell": {
+      "allowedCommands": [
+        "sf apex run test .*--target-org (acme-partial|acme-full)( .*)?",
+        "sf apex get test .*--target-org (acme-partial|acme-full)( .*)?",
+        "sf data query .*--target-org (acme-partial|acme-full)( .*)?",
+        "sf project deploy validate .*--target-org (acme-partial|acme-full)( .*)?",
+        "git (status|diff|log)( .*)?"
+      ],
+      "deniedCommands": [
+        ".*acme-prod.*",
+        ".*--target-org (?:\\S+-)?prod\\b.*",
+        "sf org login.*",
+        "sf org display.*--verbose.*",
+        "sf project deploy start.*",
+        "sf data (delete|update|upsert|import).*",
+        "git push.*",
+        "rm -rf.*"
+      ],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://config/delivery.config*.yaml",
+    "file://docs/procedures/qa-partial-sandbox.md",
+    "file://docs/procedures/uat-full-sandbox.md",
+    "file://docs/procedures/post-deployment-verification.md",
+    "file://docs/evidence/evidence-formats.md",
+    "file://docs/procedures/handoff.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      { "command": "git rev-parse --abbrev-ref HEAD && sf --version" }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest an improvement to procedures, templates, tooling or agents.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role affected
+      options:
+        - Architect / Release Manager
+        - SpecDriven
+        - SprintDriven
+        - TestDriven
+        - SecureDriven
+        - Repository tooling
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no personal, client or confidential data.
+          required: true

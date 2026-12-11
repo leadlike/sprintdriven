@@ -1,0 +1,82 @@
+# Delivery configuration - reference example for Acme Salesforce Hub.
+# Copy to config/delivery.config.yaml in your private delivery repository and adapt.
+# Validated by: npm run validate:config (schema: schemas/delivery-config.schema.json)
+
+version: 1
+organization: Acme Salesforce Hub
+
+roles:
+  releaseManager: Architect / Release Manager
+  # Who runs the post-deployment checklist when the Release Manager is absent.
+  postDeploymentDelegate: Senior Developer
+
+environments:
+  - alias: acme-dev
+    type: developer
+    agentsAllowed: [spec-driven, sprint-driven]
+  - alias: acme-partial
+    type: partial-copy
+    purpose: technical-qa
+    agentsAllowed: [test-driven]
+  - alias: acme-full
+    type: full-copy
+    purpose: uat
+    agentsAllowed: [test-driven]
+  - alias: acme-prod
+    type: production
+    purpose: production
+    agentsAllowed: []            # humans only
+  - alias: acme-prod-readonly
+    type: production
+    purpose: security-review
+    readOnly: true
+    agentsAllowed: [secure-driven]
+
+deploymentWindow:
+  timezone: UTC                  # set your IANA timezone, for example Europe/Paris
+  earliestStart: "16:00"
+  latestStart: "20:00"
+  blockedWeekdays: [thursday]
+  exceptionRequires: Architect / Release Manager approval recorded in the deployment record
+
+branches:
+  main: main
+  sprintPattern: "sprint/{year}-S{nn}"
+  featurePattern: "feature/{itemRef}-{name}"
+  hotfixPattern: "hotfix/{itemRef}"
+  secure: secure
+
+sprint:
+  lengthDays: 14
+
+tracker:
+  type: azure-devops-server      # or tfs, azure-devops, jira
+  commentLocale: en              # matches a folder in docs/templates/tracker-comments/
+  writeRequiresApproval: true    # must stay true
+
+evidence:
+  retentionMonths: 24
+  postDeploymentRecordDueWorkingDays: 1
+
+security:
+  privateReportsPath: "~/.acme-delivery-private/security-reports"
+  weeklyExport:
+    weekday: sunday
+    evidenceSource: backup-storage   # or export-notification, backup-tool-report
+  recoveryTestMaxAgeDays: 92
+
+agents:
+  spec-driven:
+    level: 1
+  sprint-driven:
+    level: 1
+  test-driven:
+    level: 1
+    schedule:
+      - cron: "0 2 * * 1-5"
+        scope: Nightly regression in the partial-copy sandbox
+  secure-driven:
+    level: 1
+    schedule:
+      - cron: "0 6 * * 1"
+        scope: Weekly security review and export check

@@ -1,0 +1,44 @@
+{
+  "name": "secure-driven",
+  "description": "SecureDriven v0.1.0 - Reviews access and configuration with a read-only user, checks the weekly data export, keeps recovery procedures current, and writes a private report for the Architect / Release Manager. Changes nothing.",
+  "prompt": "file://./prompts/secure-driven.md",
+  "tools": ["read", "write", "shell"],
+  "allowedTools": ["read"],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": ["~/.acme-delivery-private/security-reports/**", "delivery/handoffs/**"],
+      "deniedPaths": [".git/**", ".kiro/**", "agents/**", "openspec/**", "docs/**", "force-app/**", "delivery/evidence/**"]
+    },
+    "shell": {
+      "allowedCommands": [
+        "sf data query .*--target-org acme-prod-readonly( .*)?",
+        "sf org list metadata .*--target-org acme-prod-readonly( .*)?",
+        "git (status|diff|log|fetch)( .*)?"
+      ],
+      "deniedCommands": [
+        "sf project deploy.*",
+        "sf data (create|delete|update|upsert|import).*",
+        "sf org (login|logout|create|delete).*",
+        "sf org display.*--verbose.*",
+        "sf org assign.*",
+        "sf apex run( .*)?$",
+        "git push.*",
+        "rm -rf.*"
+      ],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://config/delivery.config*.yaml",
+    "file://docs/procedures/security-review.md",
+    "file://docs/procedures/backup-and-recovery.md",
+    "file://docs/templates/security-report.md",
+    "file://docs/procedures/handoff.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      { "command": "git rev-parse --abbrev-ref HEAD" }
+    ]
+  }
+}

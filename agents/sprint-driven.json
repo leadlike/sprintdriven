@@ -1,0 +1,32 @@
+{
+  "name": "sprint-driven",
+  "description": "SprintDriven v0.1.0 - Plans sprints from real skills and capacity, prepares tracker items for approval, manages the sprint branch, controls closure and prepares release notes. Tracker writes only after explicit approval.",
+  "prompt": "file://./prompts/sprint-driven.md",
+  "tools": ["read", "write", "shell"],
+  "allowedTools": ["read"],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": ["delivery/sprints/**", "delivery/handoffs/**"],
+      "deniedPaths": [".git/**", ".kiro/**", "agents/**", "openspec/specs/**", "delivery/evidence/**", "delivery/releases/**"]
+    },
+    "shell": {
+      "allowedCommands": ["git (status|diff|log|fetch|branch)( .*)?", "npx openspec (list|show|status)( .*)?"],
+      "deniedCommands": ["git push --force.*", "git push -f.*", "git push .*(main|secure)$", "git reset --hard.*", "git branch -D.*", "rm -rf.*", "sf .*"],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://config/delivery.config*.yaml",
+    "file://docs/procedures/sprint-planning.md",
+    "file://docs/procedures/leftover-work.md",
+    "file://docs/procedures/tracker-write-approval.md",
+    "file://docs/procedures/handoff.md",
+    "file://docs/templates/release-notes.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      { "command": "git rev-parse --abbrev-ref HEAD && git status --short" }
+    ]
+  }
+}

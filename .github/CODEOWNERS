@@ -1,0 +1,8 @@
+# Every change needs a review from a maintainer.
+* @leadlike
+
+# Guardrails: agent permissions, schemas, CI and specs.
+/agents/ @leadlike
+/schemas/ @leadlike
+/.github/ @leadlike
+/openspec/specs/ @leadlike

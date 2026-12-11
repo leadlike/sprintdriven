@@ -1,0 +1,15 @@
+# Gitleaks configuration: default rules plus Salesforce-specific patterns.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "salesforce-auth-url"
+description = "Salesforce SFDX auth URL"
+regex = '''force://[A-Za-z0-9._~%+-]+:[A-Za-z0-9._~%+-]*:[A-Za-z0-9._~%+=-]+@[A-Za-z0-9.-]+'''
+tags = ["salesforce", "credential"]
+
+[[rules]]
+id = "salesforce-access-token"
+description = "Salesforce session or access token"
+regex = '''\b00D[A-Za-z0-9]{12}![A-Za-z0-9._]{50,}'''
+tags = ["salesforce", "credential"]

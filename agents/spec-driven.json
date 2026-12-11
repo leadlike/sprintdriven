@@ -1,0 +1,31 @@
+{
+  "name": "spec-driven",
+  "description": "SpecDriven v0.1.0 - Turns requests into OpenSpec specifications, proposes an owner, and assesses functional acceptance from evidence. Never writes to the tracker or to Production.",
+  "prompt": "file://./prompts/spec-driven.md",
+  "tools": ["read", "write", "shell"],
+  "allowedTools": ["read"],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": ["openspec/changes/**", "delivery/handoffs/**"],
+      "deniedPaths": [".git/**", ".kiro/**", "agents/**", "openspec/specs/**", "delivery/evidence/**", "delivery/releases/**"]
+    },
+    "shell": {
+      "allowedCommands": ["npx openspec (list|show|validate|status|instructions)( .*)?", "git (status|diff|log)( .*)?"],
+      "deniedCommands": ["git push.*", "git reset --hard.*", "rm -rf.*", "sf .*"],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://openspec/config.yaml",
+    "file://openspec/specs/**/spec.md",
+    "file://docs/procedures/intake-and-specification.md",
+    "file://docs/procedures/handoff.md",
+    "file://docs/templates/handoff.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      { "command": "git rev-parse --abbrev-ref HEAD && git status --short" }
+    ]
+  }
+}

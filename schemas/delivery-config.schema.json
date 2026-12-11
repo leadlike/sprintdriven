@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "delivery-config.schema.json",
+  "title": "Delivery configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "organization",
+    "roles",
+    "environments",
+    "deploymentWindow",
+    "branches",
+    "tracker",
+    "agents"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roles": {
+      "type": "object",
+      "required": [
+        "releaseManager"
+      ],
+      "properties": {
+        "releaseManager": {
+          "type": "string"
+        },
+        "postDeploymentDelegate": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "alias",
+          "type",
+          "agentsAllowed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "alias": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "type": {
+            "enum": [
+              "developer",
+              "developer-pro",
+              "partial-copy",
+              "full-copy",
+              "scratch",
+              "production"
+            ]
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "readOnly": {
+            "type": "boolean"
+          },
+          "agentsAllowed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/agentName"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "deploymentWindow": {
+      "type": "object",
+      "required": [
+        "timezone",
+        "earliestStart",
+        "blockedWeekdays"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "earliestStart": {
+          "$ref": "#/$defs/time"
+        },
+        "latestStart": {
+          "$ref": "#/$defs/time"
+        },
+        "blockedWeekdays": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ]
+          }
+        },
+        "exceptionRequires": {
+          "type": "string"
+        }
+      }
+    },
+    "branches": {
+      "type": "object",
+      "required": [
+        "main",
+        "sprintPattern",
+        "secure"
+      ],
+      "properties": {
+        "main": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sprintPattern": {
+          "type": "string",
+          "pattern": "\\{"
+        },
+        "featurePattern": {
+          "type": "string"
+        },
+        "hotfixPattern": {
+          "type": "string"
+        },
+        "secure": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "sprint": {
+      "type": "object",
+      "properties": {
+        "lengthDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 42
+        }
+      },
+      "additionalProperties": false
+    },
+    "tracker": {
+      "type": "object",
+      "required": [
+        "type",
+        "commentLocale",
+        "writeRequiresApproval"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "azure-devops-server",
+            "tfs",
+            "azure-devops",
+            "jira",
+            "other"
+          ]
+        },
+        "commentLocale": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+        },
+        "writeRequiresApproval": {
+          "const": true
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "retentionMonths": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "postDeploymentRecordDueWorkingDays": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "privateReportsPath": {
+          "type": "string"
+        },
+        "weeklyExport": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "weekday": {
+              "type": "string"
+            },
+            "evidenceSource": {
+              "enum": [
+                "backup-storage",
+                "export-notification",
+                "backup-tool-report"
+              ]
+            }
+          }
+        },
+        "recoveryTestMaxAgeDays": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(spec|sprint|test|secure)-driven$": {
+          "type": "object",
+          "required": [
+            "level"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "level": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "schedule": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "cron",
+                  "scope"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "cron": {
+                    "type": "string",
+                    "pattern": "^\\S+( \\S+){4}$"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "agentName": {
+      "enum": [
+        "spec-driven",
+        "sprint-driven",
+        "test-driven",
+        "secure-driven"
+      ]
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    }
+  }
+}

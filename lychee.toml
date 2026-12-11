@@ -1,0 +1,10 @@
+# Link checker configuration (https://github.com/lycheeverse/lychee)
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "429"]
+exclude_path = ["node_modules"]
+exclude = [
+  "^https://github.com/leadlike/kiro-delivery-framework",
+  "^https?://(www\\.)?example\\.(com|org)",
+  "^file://",
+]

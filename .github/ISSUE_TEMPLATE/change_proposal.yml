@@ -1,0 +1,38 @@
+name: Change proposal (OpenSpec)
+description: Propose a change to the delivery behavior described in openspec/specs.
+labels: [openspec]
+body:
+  - type: input
+    id: change-id
+    attributes:
+      label: Change ID
+      placeholder: add-hotfix-lane
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What changes
+      description: Capabilities added, modified or removed.
+    validations:
+      required: true
+  - type: textarea
+    id: authority
+    attributes:
+      label: Human authority
+      description: Does this change what agents may do without approval? Explain.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no personal, client or confidential data.
+          required: true

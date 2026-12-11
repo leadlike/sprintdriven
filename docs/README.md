@@ -1,0 +1,10 @@
+# Documentation
+
+| Area | Documents |
+| --- | --- |
+| Overview | [Delivery lifecycle](overview/delivery-lifecycle.md), [Roles and RACI](overview/roles-and-responsibilities.md) |
+| Procedures | [Intake and specification](procedures/intake-and-specification.md), [Sprint planning](procedures/sprint-planning.md), [Development and push](procedures/development-and-push.md), [QA in the partial sandbox](procedures/qa-partial-sandbox.md), [UAT in the full sandbox](procedures/uat-full-sandbox.md), [Release and deployment](procedures/release-and-deployment.md), [Post-deployment verification](procedures/post-deployment-verification.md), [Closure](procedures/closure.md), [Defects, rollback and hotfix](procedures/defects-rollback-hotfix.md), [Leftover work](procedures/leftover-work.md), [Handoff](procedures/handoff.md), [Tracker write approval](procedures/tracker-write-approval.md), [Security review](procedures/security-review.md), [Backup and recovery](procedures/backup-and-recovery.md), [Scheduled runs](procedures/scheduled-runs.md), [Agent verification](procedures/agent-verification.md) |
+| Evidence | [Evidence formats](evidence/evidence-formats.md) |
+| Templates | [Specification](templates/specification.md), [HANDOFF](templates/handoff.md), [QA evidence](templates/qa-evidence.md), [UAT sign-off](templates/uat-signoff.md), [Release checklist](templates/release-checklist.md), [Deployment record](templates/deployment-record.md), [Post-deployment record](templates/post-deployment-record.md), [Release notes](templates/release-notes.md), [Security report](templates/security-report.md), [Tracker comments](templates/tracker-comments/README.md) |
+| Governance | [Autonomy levels](governance/autonomy-levels.md), [Definition of Ready and Done](governance/definition-of-ready-and-done.md), [Branching strategy](governance/branching-strategy.md), [Branch protection](governance/branch-protection.md), [Versioning and releases](governance/versioning-and-releases.md) |
+| Other | [Adoption guide](adoption-guide.md), [Glossary](glossary.md) |

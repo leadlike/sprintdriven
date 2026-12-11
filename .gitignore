@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Installed agents and generated tool files (installed from agents/)
+.kiro/agents/
+.agents/
+
+# Private, never committed
+.privacy-denylist
+.env
+.env.*
+config/delivery.config.yaml
+delivery-private/
+*.local.yaml
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

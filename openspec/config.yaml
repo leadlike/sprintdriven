@@ -1,0 +1,29 @@
+schema: spec-driven
+
+# Project context for every OpenSpec artifact in this repository.
+context: |
+  This repository is a public, generic framework. It describes a Salesforce
+  delivery cycle (request, specification, planning, development, QA in a
+  partial-copy sandbox, UAT in a full-copy sandbox, release decision,
+  production deployment, post-deployment verification, closure) and the four
+  Kiro agents that progressively take over its roles under human supervision.
+  Write every artifact in English.
+  Never include personal or confidential data: no employer, client or person
+  names, no real ticket numbers, org IDs, instance URLs, emails, phone numbers
+  or credentials. Use the neutral example organization "Acme Salesforce Hub".
+  Use RFC 2119 keywords (SHALL, SHALL NOT, SHOULD, MAY) in requirements.
+  The human Architect / Release Manager keeps final authority on scope,
+  assignment, tracker writes and production deployments.
+
+rules:
+  proposal:
+    - State what is out of scope.
+    - Name the role (human or agent) that owns each new responsibility.
+  specs:
+    - Every requirement has at least one scenario.
+    - A requirement that grants an agent a new permission states who approves it.
+  design:
+    - List the alternatives that were considered and why they were rejected.
+  tasks:
+    - Each task produces a verifiable artifact or evidence.
+    - Tasks that write to the work item tracker or to Production are marked "(human approval)".

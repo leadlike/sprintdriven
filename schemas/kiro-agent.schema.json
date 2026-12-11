@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kiro-agent.schema.json",
+  "title": "Kiro custom agent definition (subset used by this framework)",
+  "description": "Covers the keys this framework relies on. It is stricter than Kiro on purpose: unknown keys fail so that every new capability is reviewed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "prompt", "tools", "allowedTools", "toolsSettings", "resources"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "description": { "type": "string", "pattern": "^[A-Za-z]+ v\\d+\\.\\d+\\.\\d+ - .{20,}" },
+    "prompt": { "type": "string", "pattern": "^file://\\./prompts/[a-z0-9-]+\\.md$" },
+    "mcpServers": { "type": "object" },
+    "tools": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+    "allowedTools": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["read"] },
+      "description": "Only read-only tools may run without confirmation."
+    },
+    "toolsSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "write": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowedPaths", "deniedPaths"],
+          "properties": {
+            "allowedPaths": { "type": "array", "items": { "type": "string" } },
+            "deniedPaths": { "type": "array", "items": { "type": "string" }, "contains": { "const": ".git/**" } }
+          }
+        },
+        "shell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowedCommands", "deniedCommands"],
+          "properties": {
+            "allowedCommands": { "type": "array", "items": { "type": "string" } },
+            "deniedCommands": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "autoAllowReadonly": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^file://" },
+      "contains": { "const": "file://AGENTS.md" }
+    },
+    "hooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(agentSpawn|userPromptSubmit|preToolUse|postToolUse|stop)$": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["command"],
+            "properties": {
+              "command": { "type": "string" },
+              "matcher": { "type": "string" },
+              "timeout_ms": { "type": "integer" }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "model": { "type": "string" }
+  }
+}

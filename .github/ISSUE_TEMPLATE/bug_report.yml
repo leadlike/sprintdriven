@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the framework is wrong or inconsistent.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste real names, ticket numbers, org IDs, URLs or text from real work items.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Spec, procedure, agent, script or workflow affected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Framework version
+      placeholder: v0.1.0
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no personal, client or confidential data.
+          required: true
