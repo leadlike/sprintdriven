@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   control, agent handoff and security oversight.
 - Bootstrap change `bootstrap-delivery-framework` with proposal, design, tasks
   and delta specs, including post-deployment evidence ownership.
-- Four Kiro agent definitions (SpecDriven, SprintDriven, TestDriven,
+- Four agent definitions in Kiro format (SpecDriven, SprintDriven, TestDriven,
   SecureDriven) with least-privilege tool settings and prompts.
 - Procedures, evidence formats, templates and tracker comment templates in
   English and Hebrew.
@@ -24,5 +24,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   agent definitions.
 - Validation scripts, privacy scan, unit tests and GitHub Actions CI.
 
-[Unreleased]: https://github.com/leadlike/kiro-delivery-framework/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/leadlike/kiro-delivery-framework/releases/tag/v0.1.0
+[Unreleased]: https://github.com/leadlike/sprintdriven/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/leadlike/sprintdriven/releases/tag/v0.1.0

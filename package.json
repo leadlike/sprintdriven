@@ -1,5 +1,5 @@
 {
-  "name": "kiro-delivery-framework",
+  "name": "sprintdriven",
   "version": "0.1.0",
   "private": true,
   "description": "OpenSpec-based framework that makes a Salesforce delivery cycle explicit so each role can be progressively handed to supervised AI agents.",

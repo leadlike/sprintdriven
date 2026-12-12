@@ -4,7 +4,7 @@ timeout = 20
 accept = ["200..=299", "429"]
 exclude_path = ["node_modules"]
 exclude = [
-  "^https://github.com/leadlike/kiro-delivery-framework",
+  "^https://github.com/leadlike/sprintdriven",
   "^https?://(www\\.)?example\\.(com|org)",
   "^file://",
 ]

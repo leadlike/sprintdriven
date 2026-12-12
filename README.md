@@ -1,9 +1,11 @@
-# Kiro Delivery Framework
+# SprintDriven
 
-[![CI](https://github.com/leadlike/kiro-delivery-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/leadlike/kiro-delivery-framework/actions/workflows/ci.yml)
+[![CI](https://github.com/leadlike/sprintdriven/actions/workflows/ci.yml/badge.svg)](https://github.com/leadlike/sprintdriven/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-An [OpenSpec](https://github.com/Fission-AI/OpenSpec)-based framework that makes a Salesforce delivery cycle explicit (who decides, who does, what evidence closes each stage) so that each role can be handed, step by step, to a supervised AI agent running in [Kiro](https://kiro.dev).
+**SprintDriven** is a spec-driven delivery framework for Salesforce teams, built on [OpenSpec](https://github.com/Fission-AI/OpenSpec). It makes the delivery cycle explicit (who decides, who does, what evidence closes each stage) so that each role can be handed, step by step, to a supervised AI agent.
+
+The repository is the whole framework: specs, procedures, templates, guardrails and agent definitions. SprintDriven is also the name of one of its four agents, the one that plans sprints. The agents currently run in [Kiro](https://kiro.dev), which is only the agent runtime: the specs and procedures do not depend on it.
 
 It comes from a delivery model that runs in production with a small Salesforce team. Everything here is generic: the example organization is **Acme Salesforce Hub**.
 
@@ -50,7 +52,7 @@ Agents pass work to each other with a [HANDOFF](docs/procedures/handoff.md). Eve
 ```text
 .
 ├── AGENTS.md                  Common rules for every agent and contributor
-├── agents/                    The four Kiro agent definitions and their prompts
+├── agents/                    The four agent definitions (Kiro format) and their prompts
 ├── config/                    Example delivery configuration (environments, window, levels)
 ├── docs/
 │   ├── overview/              Lifecycle and RACI

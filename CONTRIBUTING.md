@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve the Kiro Delivery Framework. This repository is a
+Thank you for helping improve SprintDriven. This repository is a
 public, generic framework: every contribution must stay free of personal,
 client or employer data.
 
